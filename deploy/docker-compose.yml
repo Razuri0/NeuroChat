@@ -1,0 +1,14 @@
+# Lives in ~/Services/NeuroChat on the server, next to Dockerfile, entrypoint.sh and .env.
+# .env (never commit it) holds DISCORD_KEY, OPENAI_KEY, MISTRAL_KEY and DEEPSEEK_KEY.
+services:
+  neurochat:
+    build: .
+    image: neurochat
+    container_name: neurochat
+    restart: always
+    env_file: .env
+    environment:
+      NEUROCHAT_DATA: /data
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./data:/data

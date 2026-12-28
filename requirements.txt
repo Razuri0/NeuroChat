@@ -7,3 +7,7 @@ gtts
 pynacl
 mistralai
 dave.py
+edge-tts
+pillow
+aiohttp
+tzdata
