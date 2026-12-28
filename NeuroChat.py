@@ -34,7 +34,12 @@ async def on_command_error(ctx, error):
     if isinstance(error, commands.UserInputError):
         await ctx.reply("So geht der Befehl nicht.")
         return
-    print(f"Command {ctx.command} failed: {error!r}")
+    print(f"Command {ctx.command} failed in {ctx.guild}: {error!r}")
+    missing = isinstance(getattr(error, "original", None), discord.Forbidden)
+    try:
+        await ctx.reply("Dafür fehlen mir hier die Rechte." if missing else "Da ist was schiefgelaufen.")
+    except discord.HTTPException:
+        pass
 
 @client.event
 async def on_ready():

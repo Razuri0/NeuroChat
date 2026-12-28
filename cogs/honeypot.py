@@ -204,6 +204,10 @@ class Honeypot(commands.Cog):
     @is_admin()
     async def trap_setup(self, ctx, *, name: str = DEFAULT_NAME):
         guild = ctx.guild
+        if not guild.me.guild_permissions.administrator:
+            await ctx.reply(f"Mir fehlt auf **{guild.name}** das Recht **Administrator**. "
+                            "Gib es meiner Rolle in den Servereinstellungen und versuch es nochmal.")
+            return
         await self.try_delete(ctx.message)
         config = dict(self.config(guild))
         if guild.get_channel(config.get("channel") or 0):
@@ -226,7 +230,10 @@ class Honeypot(commands.Cog):
                       if isinstance(c, discord.TextChannel) and c != log and c.permissions_for(guild.default_role).view_channel), None)
         channel = await guild.create_text_channel(name, overwrites=locked, category=first.category if first else None)
         if first:
-            await channel.move(after=first)
+            try:
+                await channel.move(after=first)
+            except discord.HTTPException as error:  # only cosmetic
+                print(f"Could not move the trap channel: {error}")
         banner = await channel.send(file=discord.File(draw_warning(), "banner.png"))
         self.store.data[str(guild.id)] = {"channel": channel.id, "log": log.id, "banner": banner.id}
         self.store.save()
