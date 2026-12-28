@@ -7,6 +7,8 @@ gtts
 pynacl
 mistralai
 dave.py
+# discord.py 2.7.1 cannot activate voice encryption with davey 0.2+, the bot would be silent
+davey<0.2
 edge-tts
 pillow
 aiohttp
