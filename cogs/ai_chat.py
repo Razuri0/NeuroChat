@@ -267,6 +267,8 @@ class AIChat(commands.Cog):
             line, role = self.describe(message, history)
             if not line:
                 continue
+            if role == "assistant" and len(prompt) == 1:  # DeepSeek wants a user message first
+                prompt.append({"role": "user", "content": "(earlier messages are not shown)"})
             if prompt[-1]["role"] == role:
                 prompt[-1]["content"] += "\n" + line
             else:
